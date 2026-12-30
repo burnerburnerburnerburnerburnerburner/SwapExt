@@ -4,6 +4,8 @@ A small desktop app that converts files to another format of the same type. Conv
 
 Drop files or folders anywhere on the window, pick a format, and convert. Results are saved next to the originals or in a folder you choose, and existing files are never overwritten.
 
+**[Download the Windows installer](https://github.com/burnerburnerburnerburnerburnerburner/SwapExt/releases/latest)**. It isn't code-signed, so Windows may warn about an unknown publisher.
+
 ## Supported formats
 
 | Type | From | To |
@@ -55,3 +57,7 @@ src/
 ## Third-party software
 
 SwapExt runs [FFmpeg](https://ffmpeg.org) as a separate program for audio, video, subtitles and some images. The build used, from [ffmpeg-static](https://github.com/eugeneware/ffmpeg-static), is licensed under the GPL.
+
+## License
+
+[MIT](LICENSE) for SwapExt's own code. Bundled third-party software keeps its own licenses.

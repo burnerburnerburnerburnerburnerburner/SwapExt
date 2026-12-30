@@ -3,6 +3,7 @@
   "productName": "SwapExt",
   "version": "0.1.0",
   "description": "Convert files to another format of the same type, entirely on your own computer.",
+  "license": "MIT",
   "main": "src/main/main.js",
   "private": true,
   "scripts": {
