@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+  <title>SwapExt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="titlebar">SwapExt</header>
+
+  <main>
+    <section id="empty" class="empty">
+      <h1>Drop files to convert</h1>
+      <button id="choose" class="button">Choose files</button>
+      <p>Images, audio, video, documents, spreadsheets, data, subtitles and archives. Everything stays on this computer.</p>
+    </section>
+
+    <section id="work" class="work" hidden>
+      <div class="toolbar">
+        <span id="count"></span>
+        <div id="bulk" class="bulk"></div>
+        <button id="add" class="link">Add files</button>
+        <button id="clear" class="link">Clear</button>
+      </div>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <p id="notice" class="notice" role="status" hidden></p>
+
+  <footer id="footer" hidden>
+    <label class="save">Save to
+      <select id="destination">
+        <option value="">Same folder as original</option>
+        <option value="choose">Choose folder…</option>
+      </select>
+    </label>
+    <button id="convert" class="button primary">Convert</button>
+  </footer>
+
+  <div id="overlay" class="overlay" aria-hidden="true"><span>Drop to add</span></div>
+
+  <template id="row">
+    <li class="row">
+      <div class="file">
+        <span class="name"></span>
+        <span class="detail" role="status"></span>
+      </div>
+      <button class="link reveal" hidden>Show</button>
+      <div class="swap">
+        <span class="from"></span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <select class="target"></select>
+      </div>
+      <button class="remove"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+      <div class="bar" hidden><i></i></div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

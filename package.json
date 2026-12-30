@@ -1,0 +1,68 @@
+{
+  "name": "swapext",
+  "productName": "SwapExt",
+  "version": "0.1.0",
+  "description": "Convert files to another format of the same type, entirely on your own computer.",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "test:app": "electron test/app-smoke.js",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "app.swapext.desktop",
+    "electronLanguages": ["en-US"],
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/node_modules/ffmpeg-static/**",
+      "**/node_modules/sharp/**",
+      "**/node_modules/@img/**"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.utilities"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility"
+    }
+  },
+  "dependencies": {
+    "@e965/xlsx": "^0.20.3",
+    "@turbodocx/html-to-docx": "^1.25.0",
+    "cheerio": "^1.2.0",
+    "fast-xml-parser": "^5.12.2",
+    "ffmpeg-static": "^5.3.0",
+    "heic-convert": "^2.1.0",
+    "html-to-text": "^10.0.1",
+    "js-yaml": "^5.6.2",
+    "mammoth": "^1.13.1",
+    "marked": "^18.4.5",
+    "sharp": "^0.35.6",
+    "smol-toml": "^1.9.1",
+    "tar-stream": "^3.3.0",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2",
+    "unpdf": "^3.1.1",
+    "yauzl": "^3.4.0",
+    "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  }
+}
