@@ -110,10 +110,21 @@ function createWindow() {
 
 if (process.platform !== 'darwin') Menu.setApplicationMenu(null);
 
-app.whenReady().then(() => {
-  createWindow();
-  app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) createWindow(); });
-});
+// Opening the app again brings up the window that is already there.
+if (app.requestSingleInstanceLock()) {
+  app.on('second-instance', () => {
+    if (!window || window.isDestroyed()) return;
+    if (window.isMinimized()) window.restore();
+    window.show();
+    window.focus();
+  });
+  app.whenReady().then(() => {
+    createWindow();
+    app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) createWindow(); });
+  });
+} else {
+  app.quit();
+}
 
 app.on('window-all-closed', () => app.quit());
 

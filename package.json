@@ -1,7 +1,7 @@
 {
   "name": "swapext",
   "productName": "SwapExt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Convert files to another format of the same type, entirely on your own computer.",
   "license": "MIT",
   "main": "src/main/main.js",
@@ -14,7 +14,9 @@
   },
   "build": {
     "appId": "app.swapext.desktop",
-    "electronLanguages": ["en-US"],
+    "electronLanguages": [
+      "en-US"
+    ],
     "files": [
       "src/**/*",
       "package.json"
