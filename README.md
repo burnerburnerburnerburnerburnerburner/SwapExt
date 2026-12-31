@@ -24,6 +24,7 @@ Drop files or folders anywhere on the window, pick a format, and convert. Result
 - **PDF** can be written from any document, but reading one recovers its text only, not its layout or images. Scanned PDFs have no text to recover.
 - **Documents** keep their structure (headings, lists, tables, images), not their exact page design.
 - **Spreadsheets** keep values and formulas, not styling or charts. CSV and TSV hold one sheet, so only the first is kept.
+- **Photos** keep their date, camera details and location when the new format can store them. Remember that before sharing a converted photo.
 - **Video** is copied without re-encoding when the new format allows it, which is quick and lossless.
 
 The app mentions it on the file's row when something couldn't be carried over.

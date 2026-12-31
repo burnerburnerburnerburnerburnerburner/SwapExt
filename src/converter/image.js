@@ -8,11 +8,7 @@ const ANIMATED = ['gif', 'webp'];
 const ICON_SIZES = [16, 24, 32, 48, 64, 128, 256];
 
 async function open(input, from, to, signal) {
-  if (from === 'heic') {
-    const decode = require('heic-convert');
-    const png = await decode({ buffer: await fs.readFile(input), format: 'PNG' });
-    return sharp(Buffer.from(png));
-  }
+  if (from === 'heic') return require('./heic')(await fs.readFile(input));
   if (['bmp', 'ico', 'psd', 'tga'].includes(from)) return sharp(await decodeStill(input, signal));
 
   const bytes = await fs.readFile(input);
